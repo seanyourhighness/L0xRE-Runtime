@@ -208,10 +208,12 @@ class TestReleaseSync(unittest.TestCase):
             for fam, profs in prof_map.items():
                 role_map = {}
                 for fname, rec in manifest["hf_models"][fam]["files"].items():
-                    key = "mmproj" if fname.startswith("mmproj-") else (
-                        "draft_head" if fname.startswith("draft-head-") else (
-                            "draft" if "dflash" in fname.lower() else (
-                                "model_2" if "00002-of-00002" in fname else "model"
+                    key = rec.get("key") or (
+                        "mmproj" if fname.startswith("mmproj-") else (
+                            "draft_head" if fname.startswith("draft-head-") else (
+                                "draft" if "dflash" in fname.lower() else (
+                                    "model_2" if "00002-of-00002" in fname else "model"
+                                )
                             )
                         )
                     )

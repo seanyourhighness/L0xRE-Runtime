@@ -206,15 +206,15 @@ class SelectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, patch.object(installer, "detect_gpu", return_value=gpu()), patch.object(installer, "get_artifact") as download:
             destination = Path(temp) / "not-created"
             for flags, expected in [
-                ([], 11000766368),
-                (["--no-vision"], 10654855424),
-                (["--profile", "qwen4-512k"], 33678375680),
-                (["--profile", "qwen4-mid-1m"], 37329101344),
-                (["--profile", "qwen4-high-1m"], 40324833824),
-                (["--profile", "qwen4-high-16gb"], 40324833824),
-                (["--profile", "glimmer-low"], 13741439296),
-                (["--profile", "glimmer-mid"], 18058184768),
-                (["--profile", "glimmer-high"], 21878253952),
+                ([], 11000988800),
+                (["--no-vision"], 10655077856),
+                (["--profile", "qwen4-512k"], 33678697056),
+                (["--profile", "qwen4-mid-1m"], 37329422720),
+                (["--profile", "qwen4-high-1m"], 40325155200),
+                (["--profile", "qwen4-high-16gb"], 40325155200),
+                (["--profile", "glimmer-low"], 13742799552),
+                (["--profile", "glimmer-mid"], 18059545024),
+                (["--profile", "glimmer-high"], 21879614208),
                 (["--runtime-only"], 0),
             ]:
                 with self.subTest(flags=flags), redirect_stdout(io.StringIO()) as out:
@@ -425,7 +425,7 @@ class IntegrationTests(unittest.TestCase):
 
 class PublishedV011CatalogTests(unittest.TestCase):
     def test_live_routes_cover_supported_presets_without_certifying_other_cards(self):
-        # v0.3.4 archives are build- and checksum-verified across all 6 routes (linux sm86/sm89 & windows sm120 live-tested); certified_gpu_names stays empty to match prior convention.
+        # v0.3.5 archives are build- and checksum-verified across all 6 routes (linux sm86/sm89 live-tested); certified_gpu_names stays empty to match prior convention.
         cards = [('sm86', 'NVIDIA GeForce RTX 3060', False),
                  ('sm86', 'NVIDIA GeForce RTX 3090', False),
                  ('sm89', 'NVIDIA GeForce RTX 4090', False),
@@ -445,10 +445,10 @@ class PublishedV011CatalogTests(unittest.TestCase):
                     self.assertRegex(plan['package']['sha256'], r'^[a-f0-9]{64}$')
                     self.assertEqual(plan['hardware_qualified_for_gpu'], qualified)
                     assets = plan['package']['model_assets']
-                    self.assertEqual([r['key'] for r in assets['inkling']], ['model', 'draft', 'mmproj'])
+                    self.assertEqual([r['key'] for r in assets['inkling']], ['model', 'draft', 'mmproj', 'cvec'])
                     self.assertEqual(assets['inkling'][0]['filename'], 'L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf')
-                    self.assertEqual([r['key'] for r in assets['qwen']], ['model', 'model_2', 'draft', 'mmproj'])
-                    self.assertEqual(assets['qwen'][-1]['filename'], 'mmproj-Qwen4-35B-A3B-BF16.gguf')
+                    self.assertEqual([r['key'] for r in assets['qwen']], ['model', 'model_2', 'draft', 'mmproj', 'cvec'])
+                    self.assertEqual(assets['qwen'][-2]['filename'], 'mmproj-Qwen4-35B-A3B-BF16.gguf')
                     self.assertIn('qwen4-mid', assets)
                     self.assertEqual(assets['qwen'][0]['filename'], 'L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf')
                     self.assertEqual(assets['qwen'][1]['filename'], 'L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf')

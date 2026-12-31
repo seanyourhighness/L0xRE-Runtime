@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "required": ["family", "profiles", "download_gb", "vram_note", "highlights"],
+  "properties": {
+    "family": { "type": "string" },
+    "profiles": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "download_gb": { "type": "string" },
+    "vram_note": { "type": "string" },
+    "highlights": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  },
+  "additionalProperties": false
+}

@@ -36,6 +36,10 @@ LANG_EXT = {
     "xml": ".xml", "svg": ".svg",
 }
 
+_CODE_EXTS = (set(LANG_EXT.values()) - {".md"}) | {".mjs", ".cjs", ".yaml", ".htm"}
+_NON_CODE_EXTS = {".md", ".markdown", ".txt"}
+_TRAILING_ORPHAN_FENCE_RE = re.compile(r"(?:\r?\n)?[ \t]*```[ \t]*\s*$")
+
 _COMPLETE_FENCE_RE = re.compile(r"```([a-zA-Z0-9_+-]*)[ \t]*\r?\n(.*?)\r?\n?```", re.DOTALL)
 _OPEN_FENCE_RE = re.compile(r"```([a-zA-Z0-9_+-]*)[ \t]*\r?\n(.*)", re.DOTALL)
 _CONT_HEADER_RE = re.compile(r"^\s*```[a-zA-Z0-9_+-]*[ \t]*\r?\n")
@@ -215,7 +219,7 @@ def extract_code_block(content: str) -> tuple[str | None, str | None, bool]:
     Returns (code_or_none, lang_tag_or_none, fence_balanced).
     """
     balanced = (content.count("```") % 2) == 0
-    matches = _COMPLETE_FENCE_RE.findall(content)
+    matches = [(lang, body) for lang, body in _COMPLETE_FENCE_RE.findall(content) if body.strip()]
     if matches:
         lang, body = max(matches, key=lambda m: len(m[1]))
         return body, (lang.strip().lower() or None), balanced
@@ -355,12 +359,41 @@ def append_schema_hint(user_text: str, schema: dict) -> str:
     return f"{user_text}\n\nReturn ONLY valid JSON matching this JSON Schema:\n{compact}"
 
 
-def _prepare_output_body(content: str, extract_code: bool, task_ext: str | None) -> tuple[str, str, bool, bool]:
+def _should_extract_code(extract_code: bool, task_ext: str | None, validate_cmd: str | None = None) -> bool:
+    if extract_code:
+        return True
+    norm_ext = ("." + str(task_ext).lstrip(".")).lower() if task_ext else None
+    if norm_ext in _CODE_EXTS:
+        return True
+    if validate_cmd and norm_ext not in _NON_CODE_EXTS:
+        return True
+    return False
+
+
+def _has_outer_fence(body: str) -> bool:
+    non_empty = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    if not non_empty:
+        return False
+    return non_empty[0].startswith("```") or non_empty[-1].startswith("```")
+
+
+def _prepare_output_body(
+    content: str,
+    extract_code: bool,
+    task_ext: str | None,
+    validate_cmd: str | None = None,
+) -> tuple[str, str, bool, bool]:
+    effective_extract = _should_extract_code(extract_code, task_ext, validate_cmd)
     code, lang, balanced = extract_code_block(content)
-    if extract_code and code is not None:
+    if effective_extract and code is not None:
         body = code if code.endswith("\n") else (code + "\n")
         extracted = True
         inferred_ext = LANG_EXT.get(lang or "", ".txt")
+    elif effective_extract and not balanced and content.count("```") == 1 and _TRAILING_ORPHAN_FENCE_RE.search(content):
+        cleaned = _TRAILING_ORPHAN_FENCE_RE.sub("", content)
+        body = cleaned if cleaned.endswith("\n") else (cleaned + "\n")
+        extracted = True
+        inferred_ext = ".txt"
     else:
         body = content if content.endswith("\n") else (content + "\n")
         extracted = False
@@ -421,7 +454,7 @@ def chat_completion(
     *,
     model: str,
     max_tokens: int,
-    temperature: float,
+    temperature: float | None,
     seed: int | None,
     api_key: str | None,
     no_thinking: bool,
@@ -435,11 +468,12 @@ def chat_completion(
         "model": model,
         "messages": messages,
         "max_tokens": max_tokens,
-        "temperature": temperature,
         "cache_prompt": True,
         "stream": True,
         "timings_per_token": True,
     }
+    if temperature is not None:
+        body["temperature"] = temperature
     if seed is not None:
         body["seed"] = seed
     if no_thinking:
@@ -575,7 +609,7 @@ def _continue_if_length(
     *,
     model: str,
     max_tokens: int,
-    temperature: float,
+    temperature: float | None,
     seed: int | None,
     api_key: str | None,
     response_format: dict | None,
@@ -694,13 +728,24 @@ def _evaluate_checks(
             checks["validate_err"] = "empty response content (all tokens consumed by reasoning)"
             feedback.append("Empty response content (all tokens consumed by reasoning).")
         else:
-            body, ext, _, _ = _prepare_output_body(content, extract_code, task_ext)
-            ok, rc, err = run_validate_cmd(validate_cmd, name, body, ext, timeout=validate_timeout)
-            checks["valid"] = ok
-            checks["validate_rc"] = rc
-            checks["validate_err"] = err
-            if not ok:
-                feedback.append(f"Validation command failed (rc={rc}):\n{err}")
+            body, ext, _, _ = _prepare_output_body(content, extract_code, task_ext, validate_cmd=validate_cmd)
+            if not body.strip():
+                checks["valid"] = False
+                checks["validate_rc"] = -2
+                checks["validate_err"] = "extracted code body is empty"
+                feedback.append("Extracted code body is empty.")
+            elif ext.lower() not in _NON_CODE_EXTS and _has_outer_fence(body):
+                checks["valid"] = False
+                checks["validate_rc"] = -3
+                checks["validate_err"] = "output contains raw markdown code fence (```); return raw code only without markdown fences"
+                feedback.append(f"Validation failed (rc=-3): {checks['validate_err']}")
+            else:
+                ok, rc, err = run_validate_cmd(validate_cmd, name, body, ext, timeout=validate_timeout)
+                checks["valid"] = ok
+                checks["validate_rc"] = rc
+                checks["validate_err"] = err
+                if not ok:
+                    feedback.append(f"Validation command failed (rc={rc}):\n{err}")
 
     return checks, feedback
 
@@ -713,7 +758,7 @@ def run_child_with_continue(
     name: str = "child",
     model: str,
     max_tokens: int,
-    temperature: float,
+    temperature: float | None,
     seed: int | None,
     api_key: str | None,
     no_thinking: bool,
@@ -1118,7 +1163,13 @@ def _compute_validation_tag(r: dict) -> str:
     return "ok"
 
 
-def write_out_dir(out_dir: Path, payload: dict, tasks: list[dict], extract_code: bool) -> None:
+def write_out_dir(
+    out_dir: Path,
+    payload: dict,
+    tasks: list[dict],
+    extract_code: bool,
+    default_validate_cmd: str | None = None,
+) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     used_names: dict[str, int] = {}
     for idx, r in enumerate(payload["results"]):
@@ -1130,7 +1181,12 @@ def write_out_dir(out_dir: Path, payload: dict, tasks: list[dict], extract_code:
             used_names[stem] = used_names.get(stem, 0) + 1
             continue
         content = r.get("content", "")
-        body_to_write, ext, extracted, balanced = _prepare_output_body(content, extract_code, task.get("ext"))
+        t_val_cmd = task["validate_cmd"] if "validate_cmd" in task else default_validate_cmd
+        if t_val_cmd == "":
+            t_val_cmd = None
+        body_to_write, ext, extracted, balanced = _prepare_output_body(
+            content, extract_code, task.get("ext"), validate_cmd=t_val_cmd
+        )
         r["fence_balanced"] = balanced
         r["code_extracted"] = extracted
         stem = safe_filename(r["name"])
@@ -1312,7 +1368,8 @@ def _execute_waves(
             t_rb = int(t_rb) if t_rb is not None else None
             t_no_think = bool(item.get("no_thinking", args.no_thinking))
             t_effort = item.get("reasoning_effort", args.reasoning_effort)
-            t_temp = float(item.get("temperature", args.temperature))
+            raw_temp = item.get("temperature", args.temperature)
+            t_temp = float(raw_temp) if raw_temp is not None else None
             t_val_cmd = item["validate_cmd"] if "validate_cmd" in item else args.validate_cmd
             if t_val_cmd == "":
                 t_val_cmd = None
@@ -1457,7 +1514,7 @@ def cmd_run(args) -> int:
     }
 
     if args.out_dir:
-        write_out_dir(Path(args.out_dir).expanduser(), payload, tasks, args.extract_code)
+        write_out_dir(Path(args.out_dir).expanduser(), payload, tasks, args.extract_code, default_validate_cmd=args.validate_cmd)
     if args.out:
         Path(args.out).expanduser().write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
@@ -1542,8 +1599,9 @@ def cmd_best_of(args) -> int:
         t_entry: dict = {
             "name": f"cand-{i + 1}",
             "prompt": cand_prompt,
-            "temperature": temp,
         }
+        if temp is not None:
+            t_entry["temperature"] = temp
         if args.ext:
             t_entry["ext"] = args.ext
         tasks.append(t_entry)
@@ -1693,9 +1751,9 @@ def cmd_best_of(args) -> int:
 
     if args.out_dir:
         out_dir = Path(args.out_dir).expanduser()
-        write_out_dir(out_dir, payload, tasks, args.extract_code)
+        write_out_dir(out_dir, payload, tasks, args.extract_code, default_validate_cmd=args.validate_cmd)
         if winner_res is not None:
-            w_body, w_ext, _, _ = _prepare_output_body(winner_res["content"], args.extract_code, args.ext)
+            w_body, w_ext, _, _ = _prepare_output_body(winner_res["content"], args.extract_code, args.ext, validate_cmd=args.validate_cmd)
             wp = out_dir / f"winner{w_ext}"
             wp.write_text(w_body, encoding="utf-8")
             winner_file = str(wp)
@@ -1726,7 +1784,7 @@ def _add_shared_exec_args(sp):
     sp.add_argument("--context-file", action="append", default=[], help="Shared context file appended to system prompt (repeatable)")
     sp.add_argument("--concurrency", "-n", type=int, help="Max concurrent children (default: min(tasks, slots-1, 12))")
     sp.add_argument("--max-tokens", type=int, default=8192)
-    sp.add_argument("--temperature", type=float, default=0.6)
+    sp.add_argument("--temperature", type=float, default=None, help="Sampling temperature (default: inherit server /props default)")
     sp.add_argument("--seed", type=int, default=1)
     sp.add_argument("--no-prime", action="store_true", help="Skip initial 1-turn shared-prefix prime")
     sp.add_argument("--no-thinking", action="store_true", help="Pass chat_template_kwargs.enable_thinking=false")
@@ -1745,7 +1803,7 @@ def _add_shared_exec_args(sp):
     sp.add_argument("--stall-timeout", type=float, default=60.0, help="Per-read SSE stall timeout in seconds")
     sp.add_argument("--out", help="Write full JSON payload to this file")
     sp.add_argument("--out-dir", help="Write extracted child files and manifest.json to this directory")
-    sp.add_argument("--extract-code", action="store_true", help="Extract fenced code block when writing files to --out-dir")
+    sp.add_argument("--extract-code", action="store_true", help="Extract fenced code block when writing files to --out-dir (auto-enabled for code --ext or non-markdown --validate-cmd)")
     sp.add_argument("--summary-only", action="store_true", help="Print only compact telemetry table to stdout")
 
 
