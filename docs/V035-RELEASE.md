@@ -26,6 +26,12 @@
 - **Zero-change default standby:** Profiles ship with `--cvec-start-off` standby and live `/l0xre/cvec` switching (`project` / `add` mode and live `--scale`). Updated [`skills/uncensored/`](../skills/uncensored/SKILL.md) supports `on`, `off`, `toggle`, `status`, and `scale --scale FLOAT`.
 - **Launcher QOL flags:** Added `--uncensored`, `--cvec-start-off`, `--control-vector`, `--cvec-mode {add,project}`, `--cvec-scale`, `--cvec-layers`, `--ui` / `--no-ui`, `--metrics`, `--thinking`, `--thinking-budget`, and `--context`.
 
+### 4. `/fanout` skill hardening & verified examples
+
+- **Auto-fence stripping & JS fence guard (`skills/fanout/scripts/l0xre-fanout.py`):** Automatically strips outer markdown code fences for code extensions / non-markdown `--validate-cmd`, and rejects remaining raw outer ```` ``` ```` fences (`rc=-3`) before running `node --check` (which otherwise accepts fenced JS as tagged template literals).
+- **Server-default sampling:** `--temperature` now defaults to unset (`None`), omitting `"temperature"` from payloads unless overridden so workers inherit each server's tuned `/props` temperature (`1.0` on Qwen4 and Muse Glimmer).
+- **Guidance & runnable fixtures ([`examples/fanout/`](../examples/fanout/README.md)):** Steers 3D/visual/UI builds to `best-of` complete-scene tournaments or Build-then-Parallel-Critique instead of blind spatial slicing, fixes the HTTP fallback to honor `L0XRE_URL`, and ships runnable fixtures with live measurements on RTX 4090 (`qwen4-mid-1m`) and RTX 3060 (`glimmer-low`).
+
 ### Verification scope
 
 - **G0 (governance & configs):** `check.sh` PASS (`3,789 / 3,789` hook lines across `82` upstream files); `audit_profiles.py --check-launch` PASS (`17` profiles, `0` errors).
