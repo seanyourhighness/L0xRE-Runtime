@@ -390,18 +390,18 @@ $gpuRecords
         Assert-Install (-not $selected.hardware_qualified_for_gpu) 'Unexpected Windows GPU qualification'
         Assert-Install ($selected.package.status -eq 'build-verified') 'Incorrect Windows package status'
         $assets = $selected.package.model_assets
-        Assert-Install (($assets.inkling.key -join ',') -eq 'model,draft,mmproj') 'Inkling asset list changed'
+        Assert-Install (($assets.inkling.key -join ',') -eq 'model,draft,mmproj,cvec') 'Inkling asset list changed'
         Assert-Install ($assets.inkling[0].filename -eq 'L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf') 'Inkling default model changed'
         foreach ($name in @('qwen','qwen4-mid')) {
             $qw = $assets.$name
-            Assert-Install (($qw.key -join ',') -eq 'model,model_2,draft,mmproj') 'Qwen split model incomplete'
-            Assert-Install ($qw[-1].filename -eq 'mmproj-Qwen4-35B-A3B-BF16.gguf') 'Qwen projector changed'
+            Assert-Install (($qw.key -join ',') -eq 'model,model_2,draft,mmproj,cvec') 'Qwen split model incomplete'
+            Assert-Install ($qw[-2].filename -eq 'mmproj-Qwen4-35B-A3B-BF16.gguf') 'Qwen projector changed'
         }
     }
     $sizeDir = Join-Path $fixtureRoot 'storage'
     [IO.Directory]::CreateDirectory($sizeDir) | Out-Null
     $mid = (Get-ModelSize $sizeDir $assets.'qwen4-mid-512k')
-    Assert-Install ($mid.model_bytes -eq 37329101344 -and $mid.estimated_model_download_bytes -eq $mid.model_bytes) 'Mid estimate truncated'
+    Assert-Install ($mid.model_bytes -eq 37329422720 -and $mid.estimated_model_download_bytes -eq $mid.model_bytes) 'Mid estimate truncated'
     $tiny = @([pscustomobject]@{ filename='tiny.gguf'; bytes=4 })
     $tinyPath = Join-Path $sizeDir 'tiny.gguf'
     [IO.File]::WriteAllBytes($tinyPath, [byte[]](1,2))

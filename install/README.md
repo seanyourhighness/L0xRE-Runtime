@@ -1,6 +1,6 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins **L0xRE v0.3.4**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including **Qwen4-35B-A3B V4-Low/V4-Mid/V4-High** with `Q8_0` Engram and ragged MoE hybrid offload, **Muse Glimmer 1.5 30B V3 Low / Mid-v2 / High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
+The [public catalog](catalog.json) pins **L0xRE v0.3.5**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets and refusal control vectors on HuggingFace (including **Qwen4-35B-A3B V4-Low/V4-Mid/V4-High** with `Q8_0` Engram and ragged MoE hybrid offload, **Muse Glimmer 1.5 30B V3 Low / Mid-v2 / High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
 
 Four model families are supported out of the box across **17 launcher profiles**:
 
@@ -92,6 +92,6 @@ If an old updater fails, download the current installer from the [quickstart](..
 
 ## Verify a manual download
 
-Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.4). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.4-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.4-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
+Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.5). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.5-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.5-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
 
 [Client setup](../docs/API.md) · [Legacy quants](../docs/LEGACY-QUANTS.md) · [FAQ](../docs/FAQ.md) · [Report a problem](../docs/FEEDBACK.md)

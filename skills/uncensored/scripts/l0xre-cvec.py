@@ -18,6 +18,7 @@ ACTION_ALIASES = {
     "disable": "off",
     "toggle": "toggle",
     "status": "status",
+    "scale": "scale",
 }
 
 
@@ -39,11 +40,13 @@ def request_json(url: str, payload: dict | None = None, timeout: float = 10.0) -
 def format_status(state: dict) -> str:
     label = "ON" if state.get("enabled") else "OFF"
     mode = state.get("mode", "?")
+    cvec_mode = state.get("cvec_mode") or mode
     start = state.get("layer_start", "?")
     end = state.get("layer_end", "?")
     scale = state.get("scale", "?")
-    filename = state.get("file", "?")
-    return f"Uncensored mode: {label} (mode={mode}, layers={start}..{end}, scale={scale}, file={filename})"
+    filename = os.path.basename(str(state.get("file", "?")))
+    extra = f", cvec_mode={cvec_mode}" if mode == "off" and cvec_mode not in ("?", "off") else ""
+    return f"Uncensored mode: {label} (mode={mode}{extra}, layers={start}..{end}, scale={scale}, file={filename})"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -52,19 +55,20 @@ def main(argv: list[str] | None = None) -> int:
         "action",
         nargs="?",
         default="toggle",
-        help="on | off | toggle | status (default: toggle)",
+        help="on | off | toggle | status | scale (default: toggle)",
     )
     parser.add_argument(
         "--url",
         default=os.environ.get("L0XRE_URL", "http://127.0.0.1:8080"),
         help="L0xRE server base URL (default: $L0XRE_URL or http://127.0.0.1:8080)",
     )
+    parser.add_argument("--scale", type=float, default=None, help="Set control-vector scale (finite; >= 0 in project mode)")
     parser.add_argument("--json", action="store_true", help="Output raw JSON from /l0xre/cvec")
     args = parser.parse_args(argv)
 
     action = ACTION_ALIASES.get(args.action.strip().lower())
     if action is None:
-        print(f"Invalid action {args.action!r}; expected on, off, toggle, or status.", file=sys.stderr)
+        print(f"Invalid action {args.action!r}; expected on, off, toggle, status, or scale.", file=sys.stderr)
         return 2
 
     base = normalize_base_url(args.url)
@@ -85,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(
                 f"Uncensored control vector is not loaded on {base}. "
-                "Start L0xRE with ./l0xre-uncensored (or --uncensored / start-uncensored.cmd).",
+                "Start L0xRE with --cvec-start-off or --uncensored.",
                 file=sys.stderr if action != "status" else sys.stdout,
             )
         return 0 if action == "status" else 1
@@ -94,9 +98,19 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(current) if args.json else format_status(current))
         return 0
 
-    target = (not bool(current.get("enabled"))) if action == "toggle" else (action == "on")
+    payload: dict = {}
+    if action == "scale":
+        if args.scale is None:
+            print("Action 'scale' requires --scale FLOAT.", file=sys.stderr)
+            return 2
+        payload["scale"] = args.scale
+    else:
+        payload["enabled"] = (not bool(current.get("enabled"))) if action == "toggle" else (action == "on")
+        if args.scale is not None:
+            payload["scale"] = args.scale
+
     try:
-        updated = request_json(endpoint, {"enabled": target})
+        updated = request_json(endpoint, payload)
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace").strip()
         print(f"HTTP {exc.code} from {endpoint}: {body}", file=sys.stderr)
