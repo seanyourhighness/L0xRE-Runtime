@@ -362,8 +362,9 @@ def main(argv=None):
     parser.add_argument("--allow-candidate", action="store_true")
     parser.add_argument("--update", action="store_true", help="Keep installed GPU, models, vision and port while selecting the current release")
     parser.add_argument("--rollback", action="store_true", help="Restore the previous verified runtime and start script")
-    parser.add_argument("--vision", action="store_true")
-    parser.add_argument("--no-vision", action="store_true", help="v0.1.7.1+: text only (vision is on by default)")
+    vision_flags = parser.add_mutually_exclusive_group()
+    vision_flags.add_argument("--vision", action="store_true")
+    vision_flags.add_argument("--no-vision", action="store_true", help="v0.1.7.1+: text only (vision is on by default)")
     parser.add_argument("--profile",
                         choices=("inkling", "inkling-1m", "inkling-512k",
                                  "qwen", "qwen4", "qwen4-1m", "qwen4-512k", "qwen4-8gb", "qwen4-reduced-12gb",
@@ -402,10 +403,12 @@ def main(argv=None):
             else:
                 options.gpu = previous["gpu"]["uuid"]
         options.models_dir = options.models_dir or Path(previous["models_dir"])
-        options.vision = options.vision or previous["vision"]
+        # Explicit --vision/--no-vision override the receipt; otherwise keep the installed vision setting.
+        if not (options.vision or options.no_vision):
+            options.vision = previous["vision"]
+            options.no_vision = previous.get("profile") is not None and not previous["vision"]
         # receipts from before v0.1.7.1 carry no profile: those installs were Qwen, so keep it (same files, no new download)
         options.profile = options.profile or previous.get("profile") or "qwen"
-        options.no_vision = options.no_vision or (previous.get("profile") is not None and not previous["vision"])
         options.port = options.port if options.port is not None else previous["port"]
         options.allow_candidate = options.allow_candidate or previous["package"]["status"] == "candidate" or previous.get("mode") == "dual-fast-experimental"
     options.port = options.port if options.port is not None else 8080

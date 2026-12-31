@@ -1,5 +1,5 @@
 """Offline installer selection and clean-extract integration tests."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import copy
 import hashlib
 import importlib.util
@@ -297,6 +297,33 @@ class ArtifactTests(unittest.TestCase):
             (old / "payload").write_text("tampered")
             with self.assertRaisesRegex(ValueError, "integrity|checksum|SHA|Checksum"):
                 installer.main(["--dir", str(root), "--rollback"])
+
+    def test_update_vision_flags_override_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            runtime, models = root / "runtime", root / "models"
+            runtime.mkdir(); models.mkdir()
+            plan = installer.make_plan(RELEASE_CATALOG, gpu())
+            catalog = root / "catalog.json"
+            catalog.write_text(json.dumps(RELEASE_CATALOG))
+            for previous_vision in (True, False):
+                installer.write_launcher(root, runtime, models, plan, previous_vision, 8191)
+                for flags, expected in (([], previous_vision), (["--vision"], True), (["--no-vision"], False)):
+                    output = io.StringIO()
+                    with self.subTest(previous_vision=previous_vision, flags=flags), \
+                         patch.object(installer, "detect_gpu", return_value=gpu()), \
+                         patch.object(installer.sys, "platform", "linux"), \
+                         redirect_stdout(output):
+                        self.assertEqual(installer.main(["--dir", str(root), "--update", "--catalog", str(catalog),
+                                                         "--dry-run", *flags]), 0)
+                    self.assertEqual(json.loads(output.getvalue())["vision"], expected)
+            stderr = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+                with self.assertRaises(SystemExit) as raised:
+                    installer.main(["--dir", str(root), "--update", "--catalog", str(catalog), "--dry-run",
+                                    "--vision", "--no-vision"])
+            self.assertEqual(raised.exception.code, 2)
+            self.assertIn("not allowed with argument", stderr.getvalue())
 
     def test_artifact_filename_escape(self):
         for filename in ("../outside", "..", "folder\\outside"):

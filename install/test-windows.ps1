@@ -410,6 +410,66 @@ $gpuRecords
     Assert-Install ((Get-ModelSize $sizeDir $tiny).estimated_model_download_bytes -eq 0) 'Cached file counted twice'
     Assert-Install ((Get-ModelSize $sizeDir @()).model_bytes -eq 0) 'Runtime-only should skip models'
     Assert-Rejected { Get-InstallPlan $releaseCatalog $eightGb $false '' } 'Live catalog accepts an 8GB card'
+    # v017 update vision precedence: explicit flags override the receipt, and both flags together are rejected.
+    $visionFixture = Join-Path $fixtureRoot 'vision-update'
+    [IO.Directory]::CreateDirectory($visionFixture) | Out-Null
+    $visionRuntime = Join-Path $fixtureRoot 'vision-runtime'
+    [IO.Directory]::CreateDirectory($visionRuntime) | Out-Null
+    [IO.File]::WriteAllText((Join-Path $visionRuntime 'launch.py'), "import json, sys`nprint(json.dumps(sys.argv[1:]))`n")
+    $visionCatalog = Join-Path $fixtureRoot 'vision-catalog.json'
+    [IO.File]::WriteAllText($visionCatalog, ($releaseCatalog | ConvertTo-Json -Depth 20))
+    $visionPlan = Get-InstallPlan $releaseCatalog $ampere $false ''
+    $visionPlan | Add-Member -Force NoteProperty profile 'glimmer-low'
+    $savedInstallDir = $InstallDir
+    $savedCatalogPath = $CatalogPath
+    $savedModelsDir = $ModelsDir
+    $savedUpdate = $Update
+    $savedDryRun = $DryRun
+    $savedVision = $Vision
+    $savedNoVision = $NoVision
+    $savedPort = $Port
+    $savedGpu = $Gpu
+    $savedGpus = $Gpus
+    $savedBound = $installBoundParameters
+    try {
+        $script:InstallDir = $visionFixture
+        $script:CatalogPath = $visionCatalog
+        $script:Update = $true
+        $script:DryRun = $true
+        $script:Port = 8080
+        $script:ModelsDir = ''
+        $script:Gpu = ''
+        $script:Gpus = ''
+        foreach ($oldVision in @($true, $false)) {
+            Write-InstallLauncher $visionFixture $visionRuntime $modelRoot $visionPlan $oldVision 8194 | Out-Null
+            foreach ($case in @(
+                @{ Name='none'; Bound=@{}; InitialVision=$false; InitialNoVision=$false; Expected=$oldVision },
+                @{ Name='-Vision'; Bound=@{Vision=$true}; InitialVision=$true; InitialNoVision=$false; Expected=$true },
+                @{ Name='-NoVision'; Bound=@{NoVision=$true}; InitialVision=$false; InitialNoVision=$true; Expected=$false }
+            )) {
+                $script:Vision = [bool]$case.InitialVision
+                $script:NoVision = [bool]$case.InitialNoVision
+                $script:installBoundParameters = $case.Bound
+                $preview = Invoke-L0xreInstall | ConvertFrom-Json
+                Assert-Install ($preview.vision -eq [bool]$case.Expected) "Update vision matrix failed: previous=$oldVision flag=$($case.Name)"
+            }
+        }
+        Write-InstallLauncher $visionFixture $visionRuntime $modelRoot $visionPlan $false 8194 | Out-Null
+        $script:installBoundParameters = @{ Vision = $true; NoVision = $true }
+        Assert-Rejected { Invoke-L0xreInstall } 'Combined -Vision and -NoVision accepted'
+    } finally {
+        $script:InstallDir = $savedInstallDir
+        $script:CatalogPath = $savedCatalogPath
+        $script:ModelsDir = $savedModelsDir
+        $script:Update = $savedUpdate
+        $script:DryRun = $savedDryRun
+        $script:Vision = $savedVision
+        $script:NoVision = $savedNoVision
+        $script:Port = $savedPort
+        $script:Gpu = $savedGpu
+        $script:Gpus = $savedGpus
+        $script:installBoundParameters = $savedBound
+    }
     Write-Host "WINDOWS_INSTALLER_PASS: $checks checks; native PowerShell $($PSVersionTable.PSVersion)"
 } finally {
     Remove-Item -LiteralPath $fixtureRoot -Recurse -Force

@@ -518,6 +518,9 @@ $forward = $forwardArgs.ToArray()
 }
 
 function Invoke-L0xreInstall {
+    if ($installBoundParameters.ContainsKey('Vision') -and $installBoundParameters.ContainsKey('NoVision')) {
+        throw 'Choose -Vision or -NoVision, not both.'
+    }
     $root = Get-InstallFullPath $InstallDir
     if ($Rollback) {
         $previous = Join-Path $root 'previous'
@@ -547,13 +550,23 @@ function Invoke-L0xreInstall {
             } else { $Gpu = $old.selection.gpu.uuid }
         }
         if (-not $ModelsDir) { $ModelsDir = $old.models_dir }
-        if (-not $installBoundParameters.ContainsKey('Vision')) { $Vision = [bool]$old.vision }
         if ($old.PSObject.Properties['profile']) {
             if (-not $ModelProfile) { $ModelProfile = $old.profile }
-            if (-not $installBoundParameters.ContainsKey('NoVision') -and -not $old.vision) { $NoVision = $true }
         } elseif (-not $ModelProfile) {
             # receipts from before v0.1.7.1 carry no profile: those installs were Qwen (same files, no new download)
             $ModelProfile = 'qwen'
+        }
+        $visionBound = $installBoundParameters.ContainsKey('Vision')
+        $noVisionBound = $installBoundParameters.ContainsKey('NoVision')
+        if ($visionBound) {
+            $Vision = $true
+            $NoVision = $false
+        } elseif ($noVisionBound) {
+            $Vision = $false
+            $NoVision = $true
+        } else {
+            $Vision = [bool]$old.vision
+            $NoVision = (([bool]$old.PSObject.Properties['profile']) -and (-not [bool]$old.vision))
         }
         if (-not $installBoundParameters.ContainsKey('Port')) { $Port = [int]$old.port }
         if ($old.selection.package.status -ne 'certified') { $AllowCandidate = $true }
