@@ -1,0 +1,20 @@
+[
+  {
+    "name": "spec",
+    "ext": "md",
+    "prompt": "Write a concise interface contract (function signatures, inputs, outputs, error cases) for a small pure-Python helper based on the shared context file. Keep it under 40 lines."
+  },
+  {
+    "name": "tests",
+    "ext": "py",
+    "depends_on": ["spec"],
+    "validate_cmd": "python3 -m py_compile {file}",
+    "prompt": "Write pytest-free unittest cases covering every error case and happy path in the spec above. Return ONLY Python source."
+  },
+  {
+    "name": "docs",
+    "ext": "md",
+    "depends_on": ["spec"],
+    "prompt": "Write a concise usage snippet (under 25 lines) documenting the functions and error behavior in the spec above."
+  }
+]

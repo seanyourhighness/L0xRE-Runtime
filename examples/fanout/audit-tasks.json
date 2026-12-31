@@ -1,0 +1,18 @@
+[
+  {
+    "name": "bugs",
+    "prompt": "Audit this script for concrete bugs and edge cases (exceptions, unchecked None/empty values, race or subprocess traps). Cite exact function names and line content. Return up to 5 crisp bullets."
+  },
+  {
+    "name": "portability",
+    "prompt": "Audit this script for Windows vs Linux/WSL portability traps (paths, encodings, shell commands, env vars, permissions, line endings). Cite exact functions. Return up to 5 crisp bullets."
+  },
+  {
+    "name": "diagnostics",
+    "prompt": "Audit user-facing error messages and diagnostics in this script. Flag ambiguous failures or missing actionable recovery hints. Cite exact functions. Return up to 5 crisp bullets."
+  },
+  {
+    "name": "tests",
+    "prompt": "List the 5 highest-value missing unit tests for this script, each naming the exact function, mocked input, and assertion."
+  }
+]

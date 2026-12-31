@@ -454,7 +454,7 @@ def chat_completion(
     *,
     model: str,
     max_tokens: int,
-    temperature: float,
+    temperature: float | None,
     seed: int | None,
     api_key: str | None,
     no_thinking: bool,
@@ -468,11 +468,12 @@ def chat_completion(
         "model": model,
         "messages": messages,
         "max_tokens": max_tokens,
-        "temperature": temperature,
         "cache_prompt": True,
         "stream": True,
         "timings_per_token": True,
     }
+    if temperature is not None:
+        body["temperature"] = temperature
     if seed is not None:
         body["seed"] = seed
     if no_thinking:
@@ -608,7 +609,7 @@ def _continue_if_length(
     *,
     model: str,
     max_tokens: int,
-    temperature: float,
+    temperature: float | None,
     seed: int | None,
     api_key: str | None,
     response_format: dict | None,
@@ -757,7 +758,7 @@ def run_child_with_continue(
     name: str = "child",
     model: str,
     max_tokens: int,
-    temperature: float,
+    temperature: float | None,
     seed: int | None,
     api_key: str | None,
     no_thinking: bool,
@@ -1367,7 +1368,8 @@ def _execute_waves(
             t_rb = int(t_rb) if t_rb is not None else None
             t_no_think = bool(item.get("no_thinking", args.no_thinking))
             t_effort = item.get("reasoning_effort", args.reasoning_effort)
-            t_temp = float(item.get("temperature", args.temperature))
+            raw_temp = item.get("temperature", args.temperature)
+            t_temp = float(raw_temp) if raw_temp is not None else None
             t_val_cmd = item["validate_cmd"] if "validate_cmd" in item else args.validate_cmd
             if t_val_cmd == "":
                 t_val_cmd = None
@@ -1597,8 +1599,9 @@ def cmd_best_of(args) -> int:
         t_entry: dict = {
             "name": f"cand-{i + 1}",
             "prompt": cand_prompt,
-            "temperature": temp,
         }
+        if temp is not None:
+            t_entry["temperature"] = temp
         if args.ext:
             t_entry["ext"] = args.ext
         tasks.append(t_entry)
@@ -1781,7 +1784,7 @@ def _add_shared_exec_args(sp):
     sp.add_argument("--context-file", action="append", default=[], help="Shared context file appended to system prompt (repeatable)")
     sp.add_argument("--concurrency", "-n", type=int, help="Max concurrent children (default: min(tasks, slots-1, 12))")
     sp.add_argument("--max-tokens", type=int, default=8192)
-    sp.add_argument("--temperature", type=float, default=0.6)
+    sp.add_argument("--temperature", type=float, default=None, help="Sampling temperature (default: inherit server /props default)")
     sp.add_argument("--seed", type=int, default=1)
     sp.add_argument("--no-prime", action="store_true", help="Skip initial 1-turn shared-prefix prime")
     sp.add_argument("--no-thinking", action="store_true", help="Pass chat_template_kwargs.enable_thinking=false")

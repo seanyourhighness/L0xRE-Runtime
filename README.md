@@ -121,6 +121,8 @@ On Windows PowerShell, substitute `python skills\fanout\scripts\l0xre-fanout.py`
 
 To add the **`/fanout`** slash command (`/fanout status`, `/fanout [N] <goal>`) to an agent harness that reads `SKILL.md` skills, copy [`skills/fanout/`](skills/fanout/) into your skills directory (for example `~/.agents/skills/fanout` or `.claude/skills/fanout`). The companion control-vector skill lives at [`skills/uncensored/SKILL.md`](skills/uncensored/SKILL.md).
 
+**What `/fanout` is best at:** see [`examples/fanout/README.md`](examples/fanout/README.md) for concise, live-verified patterns (parallel code/scene critique + synthesis, strict-JSON extraction, `best-of` oracle-verified tournaments, and decoupled DAGs) — and avoid slicing coupled 3D/UI builds into blind sub-modules.
+
 ### Measured fan-out speedups
 
 Shared 20,000-token prefix, 200 tokens per answer (RTX 4090 at 300 W and RTX 3060 12 GB, `v0.3.0` + `v0.3.1`):

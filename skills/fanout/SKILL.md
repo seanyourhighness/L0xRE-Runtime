@@ -9,12 +9,23 @@ Runs `N` concurrent worker requests against a L0xRE `llama-server` while **borro
 
 ## When to use `/fanout` vs multi-turn subagents
 
-- **Use `/fanout` (`scripts/l0xre-fanout.py`)** for single-round or DAG-wave bursts sharing a heavy context prefix: parallel independent module writes, file/CSV audits, structured extraction, `best-of` candidate synthesis, or oracle-verified code generation.
-- **For 3D scenes, shaders, or visual UI builds:** use **`best-of` complete-scene tournaments** (`best-of --n 4` with distinct `--angles`, each worker emitting one complete self-contained file), render/inspect the candidates, and polish the winner with a single agent — never slice one 3D scene into blind concatenated modules.
+- **Use `/fanout` (`scripts/l0xre-fanout.py`)** for single-round or DAG-wave bursts sharing a heavy context prefix: multi-lens code/scene critique + synthesis, strict-JSON extraction, `best-of` candidate tournaments, or truly decoupled independent file/module writes.
+- **For 3D scenes, shaders, or visual UI builds:** load any relevant domain skill first (putting key craft rules in `--system-file`), then either (1) **`best-of` complete-scene tournament** (`best-of --n 4` with distinct `--angles`, one complete self-contained file per candidate) or (2) **Build-then-Parallel-Critique** (build a cohesive v1 single-stream, fan out 4 specialist reviewers sharing the full HTML prefix, then apply merged fixes in one pass). Never slice one 3D scene into blind concatenated modules.
 - **Do NOT use `/fanout` for:**
   - Tightly coupled spatial/visual/creative builds sliced into blind sub-modules (3D scenes, shaders, games, complex single-page UI layouts) — blind spatial slicing introduces coordinate/ownership seams and heavy serial integration debugging that outweighs parallel decode speed.
   - Iterative `edit -> render/run -> inspect -> polish` loops or short single-file outputs (`<1,500` lines) where a single agent is faster and more cohesive.
 - **Use a multi-turn subagent** when each child needs autonomous iterative tool use (browsing, running shell commands, editing different files over multiple turns, or inspecting images).
+
+## Proven high-value patterns
+
+Runnable fixtures and live measurements live in [`examples/fanout/README.md`](../../examples/fanout/README.md):
+
+| Pattern | Command shape |
+| --- | --- |
+| Multi-lens audit / scene critique + synthesis | `run --context-file <file> --tasks-file audit-tasks.json --synthesize "..."` |
+| Strict-JSON extraction | `run --context-file <doc> --schema-file <schema> --strict-json --no-thinking` |
+| `best-of` oracle-verified code or full-HTML tournament | `best-of --n 4 --angles "..." --validate-cmd "..." --extract-code` |
+| Decoupled 2-wave DAG (`spec -> tests + docs`) | `run --tasks-file dag-tasks.json` (using `depends_on`) |
 
 ## Balanced stream guidance & Contract-First rule
 
@@ -33,11 +44,12 @@ Runs `N` concurrent worker requests against a L0xRE `llama-server` while **borro
 
 Reasoning models can spend **50–90%** of a child's budget inside `<think>`, truncating code at low caps.
 
-- Defaults: `--max-tokens 8192`, `--auto-continue 1` (warm-KV resume + duplicate fence strip + `<think>`-only retry with minimal reasoning), `--max-repairs 1`, `--stall-timeout 60`.
+- Defaults: `--max-tokens 8192`, `--auto-continue 1` (warm-KV resume + duplicate fence strip + `<think>`-only retry with minimal reasoning), `--max-repairs 1`, `--stall-timeout 60`. `temperature` is omitted by default so workers inherit the server's tuned `/props` default (`1.0` on Qwen4 and Muse Glimmer) unless you pass `--temperature` or per-task `"temperature"`.
 - Empty content (`content == ""`) skips `validate_cmd` (`rc=-2`) and retries fresh without feeding an empty assistant message into repair.
 - `scripts/l0xre-fanout.py` auto-strips outer markdown code fences when `--extract-code`, a code `--ext`, or a non-markdown `--validate-cmd` is set, and rejects remaining raw outer ```` ``` ```` fences (`rc=-3`) before running validation (preventing JS `node --check` from falsely accepting fenced modules as tagged template literals).
-- **Code / structured-edit workers:** `--reasoning-budget 512..1024` on Qwen4 (auto-maps to `low` on Glimmer).
 - **Mechanical transforms / summaries / JSON extraction:** `--no-thinking` (auto-maps to `low` on Glimmer).
+- **Focused audits / small edits:** `--reasoning-budget 512..1024` on Qwen4 (auto-maps to `low` on Glimmer).
+- **Whole-file code or `best-of` builds:** `--reasoning-budget 2048` on Qwen4 (`--reasoning-effort medium` or `high` on Glimmer) with `--max-tokens 16384`.
 - **Per-task overrides** in `--tasks-file` / `--stdin-json`: `{ "name", "prompt", "max_tokens", "reasoning_budget", "reasoning_effort", "no_thinking", "temperature", "ext", "validate_cmd", "schema", "depends_on" }`.
 
 ## Execution
@@ -103,5 +115,5 @@ Run the bundled cross-platform Python helper relative to this skill directory (P
 
 - Check the summary table for `finish` (`length!`, `stall_timeout`, `ERROR`), `val` (`ok`/`FAIL`/`-`), and `c/r` (`continues/repairs`). Read outputs from `--out-dir` or `manifest.json` and include a one-line telemetry summary (`children`, `wall_s`, `agg_gen_tps`, `prefix_cache_hit_pct`, `truncated_count`, `invalid_count`).
 - URL defaults to `$L0XRE_URL` or `http://127.0.0.1:8080` (trailing `/v1` is stripped automatically; optional `--api-key` / `$L0XRE_API_KEY`).
-- HTTP fallback if `scripts/l0xre-fanout.py` is unavailable: `curl -sf http://127.0.0.1:8080/props` and `curl -sf http://127.0.0.1:8080/slots` (Windows PowerShell: `Invoke-RestMethod http://127.0.0.1:8080/props` and `Invoke-RestMethod http://127.0.0.1:8080/slots`).
+- HTTP fallback if `scripts/l0xre-fanout.py` is unavailable: `curl -sf "${L0XRE_URL:-http://127.0.0.1:8080}/props"` and `curl -sf "${L0XRE_URL:-http://127.0.0.1:8080}/slots"` (Windows PowerShell: `$u = if ($env:L0XRE_URL) { $env:L0XRE_URL } else { 'http://127.0.0.1:8080' }; Invoke-RestMethod "$u/props"; Invoke-RestMethod "$u/slots"`).
 - Normal single-user requests share the exact same server with zero restart (`L0XRE_TREE_SOLO_ONLY=1`). If `status` reports `SINGLE-SLOT (-np 1)`, restart with default multi-slot mode on 24 GB+ GPUs (`./start.sh` / `.\start.cmd`, or `--serve 9`) or `--fanout 4` on 12 GB GPUs (for example `./start-glimmer-low.sh --fanout 4` or `.\start-glimmer-low.cmd --fanout 4`).
