@@ -9,7 +9,11 @@ Runs `N` concurrent worker requests against a L0xRE `llama-server` while **borro
 
 ## When to use `/fanout` vs multi-turn subagents
 
-- **Use `/fanout` (`scripts/l0xre-fanout.py`)** for single-round or DAG-wave bursts sharing a heavy context prefix: parallel module writes, file/CSV audits, structured extraction, `best-of` candidate synthesis, or oracle-verified code generation.
+- **Use `/fanout` (`scripts/l0xre-fanout.py`)** for single-round or DAG-wave bursts sharing a heavy context prefix: parallel independent module writes, file/CSV audits, structured extraction, `best-of` candidate synthesis, or oracle-verified code generation.
+- **For 3D scenes, shaders, or visual UI builds:** use **`best-of` complete-scene tournaments** (`best-of --n 4` with distinct `--angles`, each worker emitting one complete self-contained file), render/inspect the candidates, and polish the winner with a single agent — never slice one 3D scene into blind concatenated modules.
+- **Do NOT use `/fanout` for:**
+  - Tightly coupled spatial/visual/creative builds sliced into blind sub-modules (3D scenes, shaders, games, complex single-page UI layouts) — blind spatial slicing introduces coordinate/ownership seams and heavy serial integration debugging that outweighs parallel decode speed.
+  - Iterative `edit -> render/run -> inspect -> polish` loops or short single-file outputs (`<1,500` lines) where a single agent is faster and more cohesive.
 - **Use a multi-turn subagent** when each child needs autonomous iterative tool use (browsing, running shell commands, editing different files over multiple turns, or inspecting images).
 
 ## Balanced stream guidance & Contract-First rule
@@ -31,6 +35,7 @@ Reasoning models can spend **50–90%** of a child's budget inside `<think>`, tr
 
 - Defaults: `--max-tokens 8192`, `--auto-continue 1` (warm-KV resume + duplicate fence strip + `<think>`-only retry with minimal reasoning), `--max-repairs 1`, `--stall-timeout 60`.
 - Empty content (`content == ""`) skips `validate_cmd` (`rc=-2`) and retries fresh without feeding an empty assistant message into repair.
+- `scripts/l0xre-fanout.py` auto-strips outer markdown code fences when `--extract-code`, a code `--ext`, or a non-markdown `--validate-cmd` is set, and rejects remaining raw outer ```` ``` ```` fences (`rc=-3`) before running validation (preventing JS `node --check` from falsely accepting fenced modules as tagged template literals).
 - **Code / structured-edit workers:** `--reasoning-budget 512..1024` on Qwen4 (auto-maps to `low` on Glimmer).
 - **Mechanical transforms / summaries / JSON extraction:** `--no-thinking` (auto-maps to `low` on Glimmer).
 - **Per-task overrides** in `--tasks-file` / `--stdin-json`: `{ "name", "prompt", "max_tokens", "reasoning_budget", "reasoning_effort", "no_thinking", "temperature", "ext", "validate_cmd", "schema", "depends_on" }`.
