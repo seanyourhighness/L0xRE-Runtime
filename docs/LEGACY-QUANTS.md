@@ -2,7 +2,7 @@
 
 [README](../README.md) · [User guide](README.md) · [Installer](../install/README.md) · [Model checksums](../MODEL-SHA256SUMS)
 
-The [main model table](../README.md#choose-a-model) lists the newest current quants for **L0xRE v0.3.5** — including **Glimmer V3 Low** (with the `Q2K-FFN-v2` draft in `v0.3.4+`), **Glimmer V3 Mid-v2** (`glimmer-mid`, clean 16 GB fit), and the **Qwen4 V4 hybrid CPU-offload profiles** (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, `qwen4-high-16gb`).
+The [main model table](../README.md#choose-a-model) lists the newest current quants for **L0xRE v0.3.6** — including **Glimmer V3 Low** (with the `Q2K-FFN-v2` draft in `v0.3.4+`), **Glimmer V3 Mid-v2** (`glimmer-mid`, clean 16 GB fit), and the **Qwen4 V4 hybrid CPU-offload profiles** (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, `qwen4-high-16gb`).
 
 This page tracks superseded checkpoints kept in their HuggingFace repositories so older `v0.1.x`–`v0.3.1` installations continue to resolve and verify cleanly.
 

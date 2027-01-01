@@ -3,10 +3,10 @@
   "packages": {
     "linux": {
       "sm86": {
-        "filename": "L0xRE-v0.3.5-linux-sm86.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.5/L0xRE-v0.3.5-linux-sm86.tar.zst",
-        "sha256": "6726bbbef7ea187c572c37fe5e9444cbfc261191a7ff346381778377f4bc87db",
-        "bytes": 436425392,
+        "filename": "L0xRE-v0.3.6-linux-sm86.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-linux-sm86.tar.zst",
+        "sha256": "994cd785447a994064dcda050f48179b4958c2767fe84cf0e301aa92fd2d7e84",
+        "bytes": 431613851,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -804,15 +804,15 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 linux sm86 archive, 204 sm_86 cubins, isolated --version, and SHA256SUMS verified (CUDA/C++ kernels & tight VRAM tiers qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.5",
+        "artifact_build_tag": "l0xre-v0.3.6",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "6b6bbf4420aef33c6b73e652d6131b3859fd18f0c2c258e850effec3a8fde1f1"
+        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
       },
       "sm89": {
-        "filename": "L0xRE-v0.3.5-linux-sm89.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.5/L0xRE-v0.3.5-linux-sm89.tar.zst",
-        "sha256": "5ba56fa8e5d045bd97ee1892c4065a1aea71a92c456a1cb9474f8fc95fbe937b",
-        "bytes": 436694679,
+        "filename": "L0xRE-v0.3.6-linux-sm89.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-linux-sm89.tar.zst",
+        "sha256": "60a6ddb239452daa898fdfa0f6653a3503fbd2c2fe515115379570583965b1c0",
+        "bytes": 431622865,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -1610,15 +1610,15 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 linux sm89 archive, 204 sm_89 cubins, isolated --version, and SHA256SUMS verified (CUDA/C++ kernels & tight VRAM tiers qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.5",
+        "artifact_build_tag": "l0xre-v0.3.6",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "6b6bbf4420aef33c6b73e652d6131b3859fd18f0c2c258e850effec3a8fde1f1"
+        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
       },
       "sm120": {
-        "filename": "L0xRE-v0.3.5-linux-sm120.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.5/L0xRE-v0.3.5-linux-sm120.tar.zst",
-        "sha256": "567dbeac6d7018c0a70df28e4ce04b72f69339f4d410f2110cdcf4e3dfe221cb",
-        "bytes": 440797740,
+        "filename": "L0xRE-v0.3.6-linux-sm120.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-linux-sm120.tar.zst",
+        "sha256": "2402ab3094dfeecdef7eb4af15c9fb9b505e5fe0c5a6616c2edde005af4a6b31",
+        "bytes": 435906998,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -2416,17 +2416,17 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 linux sm120 archive, 204 sm_120a cubins, isolated --version, and SHA256SUMS verified (CUDA/C++ kernels & tight VRAM tiers qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.5",
+        "artifact_build_tag": "l0xre-v0.3.6",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "6b6bbf4420aef33c6b73e652d6131b3859fd18f0c2c258e850effec3a8fde1f1"
+        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
       }
     },
     "windows": {
       "sm86": {
-        "filename": "L0xRE-v0.3.5-windows-sm86.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.5/L0xRE-v0.3.5-windows-sm86.zip",
-        "sha256": "7c6fb043836dcd8c8a0b0bf361c10962ed53215ff512a80d2e705ef82532b308",
-        "bytes": 433379931,
+        "filename": "L0xRE-v0.3.6-windows-sm86.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-windows-sm86.zip",
+        "sha256": "d04f98b8453f7638a40fd17a4a00b4ffa135df0016b129c576e0e0d194799eb7",
+        "bytes": 433380399,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -3224,15 +3224,15 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 windows sm86 archive, 204 sm_86 cubins, native --version, and SHA256SUMS verified (same CUDA/C++ runtime ee41a87546ff qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.5",
+        "artifact_build_tag": "l0xre-v0.3.6",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "6b6bbf4420aef33c6b73e652d6131b3859fd18f0c2c258e850effec3a8fde1f1"
+        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
       },
       "sm89": {
-        "filename": "L0xRE-v0.3.5-windows-sm89.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.5/L0xRE-v0.3.5-windows-sm89.zip",
-        "sha256": "0e2a6be7631f4be1f75654bf2620ef0617418ab9cc174548f812503188abecfa",
-        "bytes": 434541366,
+        "filename": "L0xRE-v0.3.6-windows-sm89.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-windows-sm89.zip",
+        "sha256": "f494d74f1808f5cc592e2c72e44e3c43aac69ae4e02c8d82615e2bbb451fd4d0",
+        "bytes": 434541839,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -4030,15 +4030,15 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 windows sm89 archive, 204 sm_89 cubins, native --version, and SHA256SUMS verified (same CUDA/C++ runtime ee41a87546ff qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.5",
+        "artifact_build_tag": "l0xre-v0.3.6",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "6b6bbf4420aef33c6b73e652d6131b3859fd18f0c2c258e850effec3a8fde1f1"
+        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
       },
       "sm120": {
-        "filename": "L0xRE-v0.3.5-windows-sm120.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.5/L0xRE-v0.3.5-windows-sm120.zip",
-        "sha256": "56a2e1475dca9827f6fe5b40b5fbd24c7d61fcdf8ebeaba578e4704f583f751a",
-        "bytes": 437768312,
+        "filename": "L0xRE-v0.3.6-windows-sm120.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-windows-sm120.zip",
+        "sha256": "839344ec967452e26810b31888a7225e8a199ec29a121a6c1d7d798330434acb",
+        "bytes": 437768779,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -4836,9 +4836,9 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 windows sm120 archive, 204 sm_120a cubins, native --version, and SHA256SUMS verified (same CUDA/C++ runtime ee41a87546ff qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.5",
+        "artifact_build_tag": "l0xre-v0.3.6",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "6b6bbf4420aef33c6b73e652d6131b3859fd18f0c2c258e850effec3a8fde1f1"
+        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
       }
     }
   },
@@ -4885,8 +4885,8 @@
     ],
     "minimum_vram_mib_per_gpu": 12000
   },
-  "release": "l0xre-v0.3.5",
-  "release_source_commit": "2159902f6bb4f169e715cad0cc45fbb6aea334bb",
+  "release": "l0xre-v0.3.6",
+  "release_source_commit": "8cb1a33c80c0678404687ac83e576848a581349b",
   "measured_platforms": [
     "linux/sm86/12gb",
     "linux/sm89/12gb",
