@@ -2,15 +2,15 @@
 
 Run **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **Inkling 2 Mini**, and **Qwen3.8 27B** locally on your NVIDIA RTX GPU. The guided installer selects a self-contained Windows or Linux build (CUDA 13.3 and compiler runtimes bundled), verifies the model files, and creates shortcuts for an OpenAI-compatible server with embedded WebUI, DFlash2 speculative decoding, KV-prefix-sharing fan-out, and on-demand vision.
 
-[Download v0.3.5](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.5) · [User guide](docs/README.md) · [Fan-out guide](#fan-out-and-multi-user-serving) · [Legacy quants](docs/LEGACY-QUANTS.md) · [FAQ](docs/FAQ.md) · [N/150 Competitor Benchmarks](docs/BENCHMARKS-N150.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.3.5 Release notes](docs/V035-RELEASE.md)
+[Download v0.3.6](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.6) · [User guide](docs/README.md) · [Fan-out guide](#fan-out-and-multi-user-serving) · [Legacy quants](docs/LEGACY-QUANTS.md) · [FAQ](docs/FAQ.md) · [N/150 Competitor Benchmarks](docs/BENCHMARKS-N150.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.3.6 Release notes](docs/V036-RELEASE.md)
 
-**What's new in [v0.3.5](docs/V035-RELEASE.md):** **upstream `llama.cpp` sync (`08bf0f46`, +166 commits)** with tightened fork footprint (`4,481 → 3,789` hook lines), **hill-climb speed promotions** (`L0XRE_QSA_POOL=4` compact slot table, `L0XRE_ESCHA_PAIR1_MOE_I8_MIN=96`: **`823.0 agg t/s`** 8u on RTX 4090 Qwen4-Mid, **`175.0 agg t/s`** 4u on RTX 3060 Glimmer-Low), **ragged direct-bank hybrid MoE prefill bugfix** (`d_lp_tok0 = 0.0` vs all-GPU on `qwen4-8gb` & `qwen4-mid-12gb`), **orthogonal-projection refusal control vectors (`project` mode) + pinned `cvec` assets for all 4 families** with zero-overhead `--cvec-start-off` standby and updated [`/uncensored`](skills/uncensored/SKILL.md), and **launcher QOL flags** (`--cvec-scale`, `--cvec-layers`, `--ui`/`--no-ui`, `--metrics`, `--thinking`, `--thinking-budget`).
+**What's new in [v0.3.6](docs/V036-RELEASE.md):** **4-family long-context prefill hotfix** (config-only repackage over the verified `v0.3.5` CUDA 13.3 runtime binaries, `205` cubins / `0` PTX) — fixes Glimmer silent `stage_pool` fallback (**`3.01×`** on `glimmer-low` 12 GB, **`7.64×`** on `glimmer-mid --low-vram`, plus `HOST_INDEX=1` **`-204 MiB`** on 16 GB), removes the Qwen4 `~111K` unsplit staging cliff (**`2.8×–9.9×`**) and enables base `L0XRE_QSA_SCORE_TC=1` (**`+9%–25%`** long prefill), matches Qwen3.8 staging buffers (**`6.55×`** at `32K`), and turns on staged checkpoints for Inkling (**`2.9×–3.7×`**). Keeps `glimmer-low --low-vram on` fast at `-ub 512` (manual `-- -b 512 -ub 256` tip for ultra-tight Windows 12 GB desktops). Full binary-level grouped QSA prefill for flat Qwen4 `512K–1M` scaling follows in `v0.3.7`.
 
 Previous releases: [v0.3.4](docs/V034-RELEASE.md) (`HOT=8192` + `/fanout` v2 + `~11 GB` headroom) · [v0.3.3](docs/V033-RELEASE.md) (Glimmer V3 speedups + `V3-Mid-v2`) · [v0.3.2](docs/V032-RELEASE.md) (Qwen4 V4 hybrid/High + Glimmer V3) · [v0.3.1](docs/V031-RELEASE.md) (Qwen4 V4-Low/V4-Mid) · [v0.3.0](docs/V030-RELEASE.md) (Glimmer V2 + default fan-out) · [v0.2.3](docs/V023-RELEASE.md) · [v0.2.2](docs/V022-RELEASE.md) · [v0.2.1](docs/V021-RELEASE.md) · [v0.2.0](docs/V020-RELEASE.md)
 
 ## Choose a model
 
-These are the **newest current quants** supported in `v0.3.5`. Start with **Inkling** for the smallest download, **Glimmer V3 Low** or **Qwen4 V4-Mid Hybrid** for 12 GB GPUs, **Qwen4 V4-High Hybrid** / **Glimmer V3 Mid-v2** for 16 GB GPUs, or **Qwen4 V4-High** / **Glimmer V3 High** for 24 GB+ GPUs. Pass `--profile <name>` on Linux or `-Profile <name>` on Windows to select any profile at install time.
+These are the **newest current quants** supported in `v0.3.6`. Start with **Inkling** for the smallest download, **Glimmer V3 Low** or **Qwen4 V4-Mid Hybrid** for 12 GB GPUs, **Qwen4 V4-High Hybrid** / **Glimmer V3 Mid-v2** for 16 GB GPUs, or **Qwen4 V4-High** / **Glimmer V3 High** for 24 GB+ GPUs. Pass `--profile <name>` on Linux or `-Profile <name>` on Windows to select any profile at install time.
 
 | Model & Quant | GPU VRAM / Best Fit | Download (w/ vision) | Quality | Profiles |
 | --- | --- | ---: | --- | --- |
@@ -173,14 +173,14 @@ For custom paths, storage previews, and rollback, see [install/README.md](instal
 - **1M context retrieval:** Inkling 2 Mini Low QSA v4.1 and Qwen4 35B-A3B Low v2.1 each recovered **5/5 synthetic codes** past one million tokens on a single RTX 3060 12 GB. [Compare the runs](docs/1M-RETRIEVAL.md) · [Interactive viewer](https://l0xre.com/#retrieval)
 - **Vision:** All 17 launcher profiles include verified on-demand vision projectors (pass `--no-vision` to skip).
 
-Full release numbers and historical comparisons: [v0.3.5 release notes](docs/V035-RELEASE.md) · [v0.3.4 release notes](docs/V034-RELEASE.md) · [v0.3.3 release notes](docs/V033-RELEASE.md) · [v0.3.2 release notes](docs/V032-RELEASE.md) · [v0.3.1 release notes](docs/V031-RELEASE.md) · [v0.3.0 release notes](docs/V030-RELEASE.md) · [Benchmarks](docs/BENCHMARKS.md)
+Full release numbers and historical comparisons: [v0.3.6 release notes](docs/V036-RELEASE.md) · [v0.3.5 release notes](docs/V035-RELEASE.md) · [v0.3.4 release notes](docs/V034-RELEASE.md) · [v0.3.3 release notes](docs/V033-RELEASE.md) · [v0.3.2 release notes](docs/V032-RELEASE.md) · [v0.3.1 release notes](docs/V031-RELEASE.md) · [v0.3.0 release notes](docs/V030-RELEASE.md) · [Benchmarks](docs/BENCHMARKS.md)
 
 ## Architecture
 
 L0xRE ships from the `l0xre-next` architecture rebased directly onto upstream `llama.cpp` (`6a72ead8115d`):
 
 - **Thin marked hooks:** Every edit to an upstream-owned file carries an `L0XRE-HOOK(<topic>)` marker (≤ 20 added lines per hunk), making upstream rebases routine.
-- **Ratchet-only hook-budget ledger:** Upstream additions only shrink — **3,789 added lines across 82 upstream files** in `v0.3.5`.
+- **Ratchet-only hook-budget ledger:** Upstream additions only shrink — **3,789 added lines across 82 upstream files** in `v0.3.6` (`0` new hook lines over `v0.3.5`).
 - **Owned directories & clean-room KV:** Core runtime logic lives in `src/l0xre/`, `tools/server/l0xre/`, `ggml/src/ggml-cuda/exl3/`, and the pinned clean-room `l0xre-kv` library (`9c7591c31bf0cb9683385aab52b65bc8e0f3a0da`).
 - **Mechanical gates (G0–G5):** Every release passes hook/ownership audit (G0), pinned CUDA build receipt (G1), unit/behavior `ctest` suite (G2), stock upstream + real-model parity (G3), and multi-GPU VRAM/speed qualification (G4–G5).
 
