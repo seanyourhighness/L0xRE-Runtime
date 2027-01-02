@@ -1,51 +1,63 @@
 {
   "schema_version": 2,
-  "release": "l0xre-v0.3.6",
-  "source_commit": "8cb1a33c80c0678404687ac83e576848a581349b",
+  "release": "l0xre-v0.3.7",
+  "source_commit": "beaf0db659af2faec5d33d6f5c25052907039fc7",
   "l0xre_kv_commit": "9c7591c31bf0cb9683385aab52b65bc8e0f3a0da",
-  "timestamp_utc": "2027-01-01T18:06:36Z",
+  "timestamp_utc": "2027-01-02T07:21:08Z",
   "assets": [
     {
       "platform": "linux",
       "arch": "sm86",
-      "filename": "L0xRE-v0.3.6-linux-sm86.tar.zst",
-      "bytes": 431613851,
-      "sha256": "994cd785447a994064dcda050f48179b4958c2767fe84cf0e301aa92fd2d7e84"
+      "filename": "L0xRE-v0.3.7-linux-sm86.tar.zst",
+      "bytes": 436383704,
+      "sha256": "2d3eb95721bd14c4193a914ffa82d89f1871bb53ae8a0db6e7caf18094b9a76b",
+      "cubin_target": "sm_86",
+      "cubin_count": 205
     },
     {
       "platform": "linux",
       "arch": "sm89",
-      "filename": "L0xRE-v0.3.6-linux-sm89.tar.zst",
-      "bytes": 431622865,
-      "sha256": "60a6ddb239452daa898fdfa0f6653a3503fbd2c2fe515115379570583965b1c0"
+      "filename": "L0xRE-v0.3.7-linux-sm89.tar.zst",
+      "bytes": 436559916,
+      "sha256": "42f912904298243b838d5439591384460be493fdf9913ebb61aaeceb1fa65ad7",
+      "cubin_target": "sm_89",
+      "cubin_count": 205
     },
     {
       "platform": "linux",
       "arch": "sm120",
-      "filename": "L0xRE-v0.3.6-linux-sm120.tar.zst",
-      "bytes": 435906998,
-      "sha256": "2402ab3094dfeecdef7eb4af15c9fb9b505e5fe0c5a6616c2edde005af4a6b31"
+      "filename": "L0xRE-v0.3.7-linux-sm120.tar.zst",
+      "bytes": 440924281,
+      "sha256": "ab3c14e58ad5c68adfd2a64ba9bf53bba8363a0780023f77f77d636641f6db61",
+      "cubin_target": "sm_120a",
+      "cubin_count": 205
     },
     {
       "platform": "windows",
       "arch": "sm86",
-      "filename": "L0xRE-v0.3.6-windows-sm86.zip",
-      "bytes": 433380399,
-      "sha256": "d04f98b8453f7638a40fd17a4a00b4ffa135df0016b129c576e0e0d194799eb7"
+      "filename": "L0xRE-v0.3.7-windows-sm86.zip",
+      "bytes": 436713553,
+      "sha256": "b34a04af1e4a9facf92b0893ea02aee9f78aa1dcade1ec3f1dd8820d5071ba12",
+      "cubin_target": "sm_86",
+      "cubin_count": 205
     },
     {
       "platform": "windows",
       "arch": "sm89",
-      "filename": "L0xRE-v0.3.6-windows-sm89.zip",
-      "bytes": 434541839,
-      "sha256": "f494d74f1808f5cc592e2c72e44e3c43aac69ae4e02c8d82615e2bbb451fd4d0"
+      "filename": "L0xRE-v0.3.7-windows-sm89.zip",
+      "bytes": 438157418,
+      "sha256": "f3e92fad16e237bb329aa70f44e65c0b02d00b748b59a8800c611d1df17c6d90",
+      "cubin_target": "sm_89",
+      "cubin_count": 205
     },
     {
       "platform": "windows",
       "arch": "sm120",
-      "filename": "L0xRE-v0.3.6-windows-sm120.zip",
-      "bytes": 437768779,
-      "sha256": "839344ec967452e26810b31888a7225e8a199ec29a121a6c1d7d798330434acb"
+      "filename": "L0xRE-v0.3.7-windows-sm120.zip",
+      "bytes": 441131191,
+      "sha256": "1116ce3c6a21d53df760b2ea0845ed07e9c020ddf9fd3335744ffd42f2b63d84",
+      "cubin_target": "sm_120a",
+      "cubin_count": 205
     }
   ],
   "hf_models": {
@@ -445,6 +457,47 @@
           "repo_id": "alesha-pro/Qwen3.8-27B-S-mirai-GGUF",
           "commit": "7d2cb5cc583dd997e53e4dcb0951bfee7fe5defb",
           "key": "cvec"
+        }
+      }
+    },
+    "hy41_flash": {
+      "repo_id": "YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw",
+      "commit": "a630436495ca2e07fe66cf951c4983cb2fd276f4",
+      "files": {
+        "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf": {
+          "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+          "bytes": 54013888160,
+          "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw",
+          "commit": "a630436495ca2e07fe66cf951c4983cb2fd276f4"
+        },
+        "dfly-Hy4.1-flash-Q5_K_M.gguf": {
+          "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+          "bytes": 600494624,
+          "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw",
+          "commit": "a630436495ca2e07fe66cf951c4983cb2fd276f4",
+          "key": "draft"
+        },
+        "Hy4.1-flash-engram-Q8_0.gguf": {
+          "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+          "bytes": 67320654624,
+          "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+          "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file",
+          "repo_id": "Xylolabs/Hy4.1-flash-GGUF",
+          "commit": "31292f9346c480b559804e8e5593b0574d8c154e",
+          "remote_path": "engram/Hy4.1-flash-engram-Q8_0.gguf_file",
+          "key": "ple"
+        },
+        "mmproj-Hy4.1-flash-Q8_0.gguf": {
+          "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+          "bytes": 784523840,
+          "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+          "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf",
+          "repo_id": "ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF",
+          "commit": "3391f58804da748d8eb037a9c9be68d99726088e"
         }
       }
     }

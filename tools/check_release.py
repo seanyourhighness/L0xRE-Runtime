@@ -51,7 +51,8 @@ def validate(root=ROOT):
                 isinstance(record["bytes"], int) and not isinstance(record["bytes"], bool) and record["bytes"] > 0,
                 f"Invalid byte size for {family}/{name}",
             )
-            url = f"https://huggingface.co/{file_repo}/resolve/{file_commit}/{name}"
+            remote_path = record.get("remote_path", name)
+            url = f"https://huggingface.co/{file_repo}/resolve/{file_commit}/{remote_path}"
             check(record["url"] == url and record["filename"] == name, f"Wrong model URL for {name}")
             expected_current_pins.add((record["sha256"], name))
 

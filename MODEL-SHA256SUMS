@@ -1,4 +1,4 @@
-# L0xRE v0.3.6 pinned model artifacts
+# L0xRE v0.3.7 pinned model artifacts
 # Generated current-release section from MANIFEST.json by tools/sync_release_files.py.
 # Do not hand-edit the current-release section; run: python3 tools/sync_release_files.py
 # --- BEGIN CURRENT RELEASE PINS ---
@@ -66,6 +66,16 @@ f96380d3cb81bcf116b342b42935808d7fbbd42862396834b62cbc7fe1b17639  L0xRE-Muse-Gli
 caffb2d824477cb9562bf7cb797d6dcd6676fa6e66c697aaacde8cd4025277ea  L0xRE-Qwen3.8-27B-Mid-QSA.gguf
 1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd  Qwen3.8-27B-DFlash2-Q4_K_M.gguf
 2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb  mmproj-Qwen3.8-27B-Q8_0.gguf
+
+# YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw @ a630436495ca2e07fe66cf951c4983cb2fd276f4
+8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939  L0xRE-Hy4.1-flash-V4-2.5bpw.gguf
+b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0  dfly-Hy4.1-flash-Q5_K_M.gguf
+
+# Xylolabs/Hy4.1-flash-GGUF @ 31292f9346c480b559804e8e5593b0574d8c154e
+816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7  Hy4.1-flash-engram-Q8_0.gguf
+
+# ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF @ 3391f58804da748d8eb037a9c9be68d99726088e
+b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c  mmproj-Hy4.1-flash-Q8_0.gguf
 # --- END CURRENT RELEASE PINS ---
 
 # --- LEGACY PINNED ARTIFACTS (preserved for older releases) ---

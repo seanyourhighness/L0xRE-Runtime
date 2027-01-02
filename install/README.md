@@ -1,8 +1,10 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins **L0xRE v0.3.6**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets and refusal control vectors on HuggingFace (including **Qwen4-35B-A3B V4-Low/V4-Mid/V4-High** with `Q8_0` Engram and ragged MoE hybrid offload, **Muse Glimmer 1.5 30B V3 Low / Mid-v2 / High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
+The [public catalog](catalog.json) pins **L0xRE v0.3.7**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets and refusal control vectors on HuggingFace (including **Hy4.1-Flash 220B V4 2.5 bpw** with `Q8_0` Engram & cross-platform auto-fit, **Qwen4-35B-A3B V4-Low/V4-Mid/V4-High** with `Q8_0` Engram and ragged MoE hybrid offload, **Muse Glimmer 1.5 30B V3 Low / Mid-v2 / High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
 
-Four model families are supported out of the box across **17 launcher profiles**:
+Five model families are supported out of the box across **18 launcher profiles**:
+
+- **Hy4.1-Flash 220B-A12B V4** (`hy41-flash`, aliases `hy4`, `hy41`, `hy4.1`): `2.5 bpw` ESCHA V4 backbone (`54.01 GB`) + external pinned `Q8_0` Engram (`67.32 GB`, lazy-mapped) + DFly2 `Q5_K_M` draft (`600 MB`) + on-demand `Q8_0` vision (`785 MB`). Cross-platform VRAM/RAM auto-fit (`hy4_auto_fit`) for Linux, WSL2, and Windows; override any flag after `--`.
 
 - **Qwen4-35B-A3B V4** (`qwen4-1m`/`512k`, `qwen4-8gb`, `qwen4-reduced-12gb`, aliases `qwen4`/`qwen`; `qwen4-mid-1m`/`512k`, `qwen4-mid-12gb`, alias `qwen4-mid`; `qwen4-high-1m`/`512k`, `qwen4-high-16gb`, alias `qwen4-high`): 1D ragged `PAIR1-W18`/`W16` + host-mapped `Q8_0` Engram (`21.76 GB`) + BF16 vision, linear DFlash2 (`n_max=3`). Supports both all-GPU (`-ngl 99`) and ragged hybrid CPU-expert offload (`8 GB` `qwen4-8gb`, `12 GB` `qwen4-reduced-12gb` & `qwen4-mid-12gb`, `16 GB` `qwen4-high-16gb`).
 - **Muse Glimmer 1.5 30B V3** (`glimmer-low`, `glimmer-mid`, `glimmer-high`): `PAIR1-W18`/`W16` `1/8`-bpw STQ ESCHA (`escha_version=2`) + DFlash2 (`Q2K-FFN-v2` on `glimmer-low`, `INT4-Q4_K-v2` on `glimmer-mid`/`glimmer-high`) + INT4 vision. `glimmer-low` fits 12 GB (`8.99 GiB` GPU, `13.74 GB` download), `glimmer-mid` (`V3-Mid-v2`) fits 16 GB+ (`12.51 GiB` GPU), and `glimmer-high` fits 24 GB+ (`16.08 GiB` GPU).
@@ -61,10 +63,11 @@ Stop the running server before switching profiles. Each profile downloads and SH
 | Muse Glimmer 1.5 V3 Mid (16 GB+) | `start-glimmer-mid.cmd` | `./start-glimmer-mid.sh` |
 | Muse Glimmer 1.5 V3 High (24 GB+) | `start-glimmer-high.cmd` | `./start-glimmer-high.sh` |
 | Qwen3.8 27B Low (12 GB+) | `start-qwen38-low.cmd` | `./start-qwen38-low.sh` |
+| Hy4.1-Flash 220B V4 (24–32 GB+, 64 GB+ RAM, auto-fit) | `start-hy41-flash.cmd` | `./start-hy41-flash.sh` |
 | Qwen3.8 27B Mid (16 GB+) | `start-qwen38-mid.cmd` | `./start-qwen38-mid.sh` |
 
 Installer options:
-- `--profile <name>` / `-Profile <name>`: choose initial default profile (`inkling-1m`, `inkling-512k`, `qwen4-1m`, `qwen4-512k`, `qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-1m`, `qwen4-mid-512k`, `qwen4-mid-12gb`, `qwen4-high-1m`, `qwen4-high-512k`, `qwen4-high-16gb`, `glimmer-low`, `glimmer-mid`, `glimmer-high`, `qwen38-low`, `qwen38-mid`, plus aliases `inkling`/`qwen`/`qwen4`/`qwen4-mid`/`qwen4-high`).
+- `--profile <name>` / `-Profile <name>`: choose initial default profile (`hy41-flash`, `inkling-1m`, `inkling-512k`, `qwen4-1m`, `qwen4-512k`, `qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-1m`, `qwen4-mid-512k`, `qwen4-mid-12gb`, `qwen4-high-1m`, `qwen4-high-512k`, `qwen4-high-16gb`, `glimmer-low`, `glimmer-mid`, `glimmer-high`, `qwen38-low`, `qwen38-mid`, plus aliases `hy4`/`hy41`/`hy4.1`/`inkling`/`qwen`/`qwen4`/`qwen4-mid`/`qwen4-high`).
 - `--no-vision` / `-NoVision`: text-only mode (skips downloading the vision projector).
 - `--models-dir` / `-ModelsDir`: point to existing model downloads.
 - `--gpu` / `-Gpu`: select a physical GPU by index or UUID.
@@ -92,6 +95,6 @@ If an old updater fails, download the current installer from the [quickstart](..
 
 ## Verify a manual download
 
-Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.6). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.6-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.6-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
+Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.7). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.7-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.7-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
 
 [Client setup](../docs/API.md) · [Legacy quants](../docs/LEGACY-QUANTS.md) · [FAQ](../docs/FAQ.md) · [Report a problem](../docs/FEEDBACK.md)
