@@ -27,6 +27,7 @@ DEFAULT_FAMILY_ALIASES = {
     "glimmer_sweetspot": ("glimmer-high",),
     "qwen38_low": ("qwen38-low",),
     "qwen38_mid": ("qwen38-mid",),
+    "hy41_flash": ("hy4", "hy41", "hy4.1", "hy41-flash"),
 }
 
 DEFAULT_FAMILY_ASSETS_PROFILE = {
@@ -39,6 +40,7 @@ DEFAULT_FAMILY_ASSETS_PROFILE = {
     "glimmer_sweetspot": "glimmer-high",
     "qwen38_low": "qwen38-low",
     "qwen38_mid": "qwen38-mid",
+    "hy41_flash": "hy41-flash",
 }
 
 _SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -308,7 +310,8 @@ def apply_assets_json(manifest: dict, assets_data: dict) -> None:
                 raise ValueError(f"assets.json[{primary}].{role_key} URL must be pinned to a 40-hex HF commit: {url!r}")
             repo_id, commit, url_name = match.groups()
             filename = entry["filename"]
-            if url_name != filename:
+            remote_base = url_name.rsplit("/", 1)[-1]
+            if remote_base != filename and not (role_key == "ple" and remote_base == filename + "_file"):
                 raise ValueError(f"assets.json[{primary}].{role_key} filename {filename!r} != URL tail {url_name!r}")
             size = entry["bytes"]
             digest = entry["sha256"]
@@ -324,6 +327,8 @@ def apply_assets_json(manifest: dict, assets_data: dict) -> None:
                 "repo_id": repo_id,
                 "commit": commit,
             }
+            if url_name != filename:
+                record["remote_path"] = url_name
             if infer_asset_key(filename) != role_key:
                 record["key"] = role_key
             if filename in new_files:

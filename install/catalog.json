@@ -3,10 +3,10 @@
   "packages": {
     "linux": {
       "sm86": {
-        "filename": "L0xRE-v0.3.6-linux-sm86.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-linux-sm86.tar.zst",
-        "sha256": "994cd785447a994064dcda050f48179b4958c2767fe84cf0e301aa92fd2d7e84",
-        "bytes": 431613851,
+        "filename": "L0xRE-v0.3.7-linux-sm86.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.7/L0xRE-v0.3.7-linux-sm86.tar.zst",
+        "sha256": "2d3eb95721bd14c4193a914ffa82d89f1871bb53ae8a0db6e7caf18094b9a76b",
+        "bytes": 436383704,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -796,6 +796,126 @@
               "bytes": 1293184,
               "sha256": "3f3432d09822864e0bcb4aff27f52ef58424fa92734e352a6abe67c2b570d879",
               "url": "https://huggingface.co/alesha-pro/Qwen3.8-27B-S-mirai-GGUF/resolve/7d2cb5cc583dd997e53e4dcb0951bfee7fe5defb/Qwen3.8-27B-S-mirai-refusal-direction.gguf"
+            }
+          ],
+          "hy4": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy4.1": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41-flash": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
             }
           ]
         },
@@ -804,15 +924,15 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 linux sm86 archive, 204 sm_86 cubins, isolated --version, and SHA256SUMS verified (CUDA/C++ kernels & tight VRAM tiers qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.6",
+        "artifact_build_tag": "l0xre-v0.3.7",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
+        "manifest_sha256": "1438ee435ec2ac7a2358926bf0e904031565178dbe405d2bd943b2c59683aa89"
       },
       "sm89": {
-        "filename": "L0xRE-v0.3.6-linux-sm89.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-linux-sm89.tar.zst",
-        "sha256": "60a6ddb239452daa898fdfa0f6653a3503fbd2c2fe515115379570583965b1c0",
-        "bytes": 431622865,
+        "filename": "L0xRE-v0.3.7-linux-sm89.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.7/L0xRE-v0.3.7-linux-sm89.tar.zst",
+        "sha256": "42f912904298243b838d5439591384460be493fdf9913ebb61aaeceb1fa65ad7",
+        "bytes": 436559916,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -1602,6 +1722,126 @@
               "bytes": 1293184,
               "sha256": "3f3432d09822864e0bcb4aff27f52ef58424fa92734e352a6abe67c2b570d879",
               "url": "https://huggingface.co/alesha-pro/Qwen3.8-27B-S-mirai-GGUF/resolve/7d2cb5cc583dd997e53e4dcb0951bfee7fe5defb/Qwen3.8-27B-S-mirai-refusal-direction.gguf"
+            }
+          ],
+          "hy4": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy4.1": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41-flash": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
             }
           ]
         },
@@ -1610,15 +1850,15 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 linux sm89 archive, 204 sm_89 cubins, isolated --version, and SHA256SUMS verified (CUDA/C++ kernels & tight VRAM tiers qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.6",
+        "artifact_build_tag": "l0xre-v0.3.7",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
+        "manifest_sha256": "1438ee435ec2ac7a2358926bf0e904031565178dbe405d2bd943b2c59683aa89"
       },
       "sm120": {
-        "filename": "L0xRE-v0.3.6-linux-sm120.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-linux-sm120.tar.zst",
-        "sha256": "2402ab3094dfeecdef7eb4af15c9fb9b505e5fe0c5a6616c2edde005af4a6b31",
-        "bytes": 435906998,
+        "filename": "L0xRE-v0.3.7-linux-sm120.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.7/L0xRE-v0.3.7-linux-sm120.tar.zst",
+        "sha256": "ab3c14e58ad5c68adfd2a64ba9bf53bba8363a0780023f77f77d636641f6db61",
+        "bytes": 440924281,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -2408,6 +2648,126 @@
               "bytes": 1293184,
               "sha256": "3f3432d09822864e0bcb4aff27f52ef58424fa92734e352a6abe67c2b570d879",
               "url": "https://huggingface.co/alesha-pro/Qwen3.8-27B-S-mirai-GGUF/resolve/7d2cb5cc583dd997e53e4dcb0951bfee7fe5defb/Qwen3.8-27B-S-mirai-refusal-direction.gguf"
+            }
+          ],
+          "hy4": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy4.1": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41-flash": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
             }
           ]
         },
@@ -2416,17 +2776,17 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 linux sm120 archive, 204 sm_120a cubins, isolated --version, and SHA256SUMS verified (CUDA/C++ kernels & tight VRAM tiers qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.6",
+        "artifact_build_tag": "l0xre-v0.3.7",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
+        "manifest_sha256": "1438ee435ec2ac7a2358926bf0e904031565178dbe405d2bd943b2c59683aa89"
       }
     },
     "windows": {
       "sm86": {
-        "filename": "L0xRE-v0.3.6-windows-sm86.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-windows-sm86.zip",
-        "sha256": "d04f98b8453f7638a40fd17a4a00b4ffa135df0016b129c576e0e0d194799eb7",
-        "bytes": 433380399,
+        "filename": "L0xRE-v0.3.7-windows-sm86.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.7/L0xRE-v0.3.7-windows-sm86.zip",
+        "sha256": "b34a04af1e4a9facf92b0893ea02aee9f78aa1dcade1ec3f1dd8820d5071ba12",
+        "bytes": 436713553,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -3216,6 +3576,126 @@
               "bytes": 1293184,
               "sha256": "3f3432d09822864e0bcb4aff27f52ef58424fa92734e352a6abe67c2b570d879",
               "url": "https://huggingface.co/alesha-pro/Qwen3.8-27B-S-mirai-GGUF/resolve/7d2cb5cc583dd997e53e4dcb0951bfee7fe5defb/Qwen3.8-27B-S-mirai-refusal-direction.gguf"
+            }
+          ],
+          "hy4": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy4.1": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41-flash": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
             }
           ]
         },
@@ -3224,15 +3704,15 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 windows sm86 archive, 204 sm_86 cubins, native --version, and SHA256SUMS verified (same CUDA/C++ runtime ee41a87546ff qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.6",
+        "artifact_build_tag": "l0xre-v0.3.7",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
+        "manifest_sha256": "1438ee435ec2ac7a2358926bf0e904031565178dbe405d2bd943b2c59683aa89"
       },
       "sm89": {
-        "filename": "L0xRE-v0.3.6-windows-sm89.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-windows-sm89.zip",
-        "sha256": "f494d74f1808f5cc592e2c72e44e3c43aac69ae4e02c8d82615e2bbb451fd4d0",
-        "bytes": 434541839,
+        "filename": "L0xRE-v0.3.7-windows-sm89.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.7/L0xRE-v0.3.7-windows-sm89.zip",
+        "sha256": "f3e92fad16e237bb329aa70f44e65c0b02d00b748b59a8800c611d1df17c6d90",
+        "bytes": 438157418,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -4022,6 +4502,126 @@
               "bytes": 1293184,
               "sha256": "3f3432d09822864e0bcb4aff27f52ef58424fa92734e352a6abe67c2b570d879",
               "url": "https://huggingface.co/alesha-pro/Qwen3.8-27B-S-mirai-GGUF/resolve/7d2cb5cc583dd997e53e4dcb0951bfee7fe5defb/Qwen3.8-27B-S-mirai-refusal-direction.gguf"
+            }
+          ],
+          "hy4": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy4.1": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41-flash": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
             }
           ]
         },
@@ -4030,15 +4630,15 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 windows sm89 archive, 204 sm_89 cubins, native --version, and SHA256SUMS verified (same CUDA/C++ runtime ee41a87546ff qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.6",
+        "artifact_build_tag": "l0xre-v0.3.7",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
+        "manifest_sha256": "1438ee435ec2ac7a2358926bf0e904031565178dbe405d2bd943b2c59683aa89"
       },
       "sm120": {
-        "filename": "L0xRE-v0.3.6-windows-sm120.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.6/L0xRE-v0.3.6-windows-sm120.zip",
-        "sha256": "839344ec967452e26810b31888a7225e8a199ec29a121a6c1d7d798330434acb",
-        "bytes": 437768779,
+        "filename": "L0xRE-v0.3.7-windows-sm120.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.7/L0xRE-v0.3.7-windows-sm120.zip",
+        "sha256": "1116ce3c6a21d53df760b2ea0845ed07e9c020ddf9fd3335744ffd42f2b63d84",
+        "bytes": 441131191,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
@@ -4829,6 +5429,126 @@
               "sha256": "3f3432d09822864e0bcb4aff27f52ef58424fa92734e352a6abe67c2b570d879",
               "url": "https://huggingface.co/alesha-pro/Qwen3.8-27B-S-mirai-GGUF/resolve/7d2cb5cc583dd997e53e4dcb0951bfee7fe5defb/Qwen3.8-27B-S-mirai-refusal-direction.gguf"
             }
+          ],
+          "hy4": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy4.1": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
+          ],
+          "hy41-flash": [
+            {
+              "key": "model",
+              "filename": "L0xRE-Hy4.1-flash-V4-2.5bpw.gguf",
+              "bytes": 54013888160,
+              "sha256": "8c1022d6935ca3a1a78aa3a2dd597341a0d69cfc74f7b1616d9a7495e8a65939",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/L0xRE-Hy4.1-flash-V4-2.5bpw.gguf"
+            },
+            {
+              "key": "draft",
+              "filename": "dfly-Hy4.1-flash-Q5_K_M.gguf",
+              "bytes": 600494624,
+              "sha256": "b839877be132e3bf9c90edd6c2947e4737760b3196b29e732167bdf2584480c0",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Hy4.1-flash-V4-2.5bpw/resolve/a630436495ca2e07fe66cf951c4983cb2fd276f4/dfly-Hy4.1-flash-Q5_K_M.gguf"
+            },
+            {
+              "key": "ple",
+              "filename": "Hy4.1-flash-engram-Q8_0.gguf",
+              "bytes": 67320654624,
+              "sha256": "816c78582b7df05c83b95b077a7a829efb4183209ae234c1277e2324f4528cf7",
+              "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF/resolve/31292f9346c480b559804e8e5593b0574d8c154e/engram/Hy4.1-flash-engram-Q8_0.gguf_file"
+            },
+            {
+              "key": "mmproj",
+              "filename": "mmproj-Hy4.1-flash-Q8_0.gguf",
+              "bytes": 784523840,
+              "sha256": "b7b688b491010a5e28efe1caec5911851a6a2b707b655e852db141e82e08b01c",
+              "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF/resolve/3391f58804da748d8eb037a9c9be68d99726088e/mmproj-Hy4.1-flash-Q8_0.gguf"
+            }
           ]
         },
         "certified_gpu_name_contains": "",
@@ -4836,9 +5556,9 @@
         "hardware_validation_status": "see validation_scope",
         "validation_scope": "v0.3.3 windows sm120 archive, 204 sm_120a cubins, native --version, and SHA256SUMS verified (same CUDA/C++ runtime ee41a87546ff qualified live on Linux RTX 3060 sm86 and RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.6",
+        "artifact_build_tag": "l0xre-v0.3.7",
         "artifact_build_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
-        "manifest_sha256": "eb2630f4ef6da850b2fce0e8c5617a85c0d8eadd0a2d4121a368708b779a19f3"
+        "manifest_sha256": "1438ee435ec2ac7a2358926bf0e904031565178dbe405d2bd943b2c59683aa89"
       }
     }
   },
@@ -4885,8 +5605,8 @@
     ],
     "minimum_vram_mib_per_gpu": 12000
   },
-  "release": "l0xre-v0.3.6",
-  "release_source_commit": "8cb1a33c80c0678404687ac83e576848a581349b",
+  "release": "l0xre-v0.3.7",
+  "release_source_commit": "beaf0db659af2faec5d33d6f5c25052907039fc7",
   "measured_platforms": [
     "linux/sm86/12gb",
     "linux/sm89/12gb",

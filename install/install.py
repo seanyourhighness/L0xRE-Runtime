@@ -277,6 +277,7 @@ def sync_profile_shortcuts(install_dir, plan):
         "qwen4-high-1m", "qwen4-high-512k", "qwen4-high-16gb",
         "glimmer-low", "glimmer-mid", "glimmer-high",
         "qwen38-low", "qwen38-mid",
+        "hy41-flash",
     )
     scripts = {
         f"start-{profile}.sh": f'#!/usr/bin/env bash\nexec "$(dirname -- "${{BASH_SOURCE[0]}}")/start.sh" --profile {profile} "$@"\n'
@@ -370,7 +371,8 @@ def main(argv=None):
                                  "qwen4-mid", "qwen4-mid-1m", "qwen4-mid-512k", "qwen4-mid-12gb",
                                  "qwen4-high", "qwen4-high-1m", "qwen4-high-512k", "qwen4-high-16gb",
                                  "glimmer-low", "glimmer-mid", "glimmer-high",
-                                 "qwen38-low", "qwen38-mid"),
+                                 "qwen38-low", "qwen38-mid",
+                                 "hy4", "hy41", "hy4.1", "hy41-flash"),
                         help="model + context profile (default inkling: L0xRE V4.1 Inkling Mini 2 1M)")
     parser.add_argument("--runtime-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Show the selection without writing files or downloading artifacts")

@@ -10,7 +10,7 @@ param(
     [switch]$Rollback,
     [switch]$Vision,
     [switch]$NoVision,
-    [Alias('Profile')][ValidateSet('inkling','inkling-1m','inkling-512k','qwen','qwen4','qwen4-1m','qwen4-512k','qwen4-8gb','qwen4-reduced-12gb','qwen4-mid','qwen4-mid-1m','qwen4-mid-512k','qwen4-mid-12gb','qwen4-high','qwen4-high-1m','qwen4-high-512k','qwen4-high-16gb','glimmer-low','glimmer-mid','glimmer-high','qwen38-low','qwen38-mid')][string]$ModelProfile,
+    [Alias('Profile')][ValidateSet('inkling','inkling-1m','inkling-512k','qwen','qwen4','qwen4-1m','qwen4-512k','qwen4-8gb','qwen4-reduced-12gb','qwen4-mid','qwen4-mid-1m','qwen4-mid-512k','qwen4-mid-12gb','qwen4-high','qwen4-high-1m','qwen4-high-512k','qwen4-high-16gb','glimmer-low','glimmer-mid','glimmer-high','qwen38-low','qwen38-mid','hy4','hy41','hy4.1','hy41-flash')][string]$ModelProfile,
     [switch]$RuntimeOnly,
     [switch]$DryRun,
     [switch]$Yes,
@@ -291,7 +291,7 @@ function Test-InstallCpu {
 
 function Sync-InstallProfileShortcuts([string]$Root, $Plan) {
     $scripts = @{}
-    foreach ($profile in @('qwen','inkling','inkling-1m','inkling-512k','qwen4-1m','qwen4-512k','qwen4-8gb','qwen4-reduced-12gb','qwen4-mid-1m','qwen4-mid-512k','qwen4-mid-12gb','qwen4-high-1m','qwen4-high-512k','qwen4-high-16gb','glimmer-low','glimmer-mid','glimmer-high','qwen38-low','qwen38-mid')) {
+    foreach ($profile in @('qwen','inkling','inkling-1m','inkling-512k','qwen4-1m','qwen4-512k','qwen4-8gb','qwen4-reduced-12gb','qwen4-mid-1m','qwen4-mid-512k','qwen4-mid-12gb','qwen4-high-1m','qwen4-high-512k','qwen4-high-16gb','glimmer-low','glimmer-mid','glimmer-high','qwen38-low','qwen38-mid','hy41-flash')) {
         $scripts["start-$profile.cmd"] = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start.ps1`" --profile $profile %*`r`nexit /b %ERRORLEVEL%`r`n"
     }
     $scripts['start-inkling-very-low-vram.cmd'] = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start-inkling-very-low-vram.ps1`" %*`r`nexit /b %ERRORLEVEL%`r`n"

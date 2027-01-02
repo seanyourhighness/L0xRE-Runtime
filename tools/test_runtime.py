@@ -204,6 +204,7 @@ class TestReleaseSync(unittest.TestCase):
                 "glimmer_sweetspot": ("glimmer-high",),
                 "qwen38_low": ("qwen38-low",),
                 "qwen38_mid": ("qwen38-mid",),
+                "hy41_flash": ("hy41-flash",),
             }
             for fam, profs in prof_map.items():
                 role_map = {}
